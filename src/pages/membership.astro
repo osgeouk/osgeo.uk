@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT_EMAIL, MAILING_LIST_URL, MEMBERSHIP_FORM_URL, SITE_TITLE } from '../consts';
+import { withBase } from '../url';
+---
+
+<BaseLayout
+	title={`Membership — ${SITE_TITLE}`}
+	description="Membership of OSGeo:UK is free and open to anyone interested in open source geospatial software."
+>
+	<h1 class="section-title">Membership</h1>
+
+	<div class="two-col">
+		<div>
+			<p class="lead">
+				<strong>Membership of OSGeo:UK is free</strong> and open to anyone interested in open source
+				geospatial software, whether you are a user, developer, educator or simply curious.
+			</p>
+			<p>
+				At the OSGeo:UK AGM in October, we agreed to change our membership model, to ensure that
+				membership was the result of an active application process, rather than just a mailing list.
+			</p>
+			<p>
+				We are therefore inviting you to complete the application form for membership as soon as
+				possible - it is not our intention to refuse membership as long as we are satisfied that the
+				applicant is human! The required information is very limited, but we would very much
+				appreciate responses to as many of the additional questions as possible, to help our
+				understanding of the membership profile, and to assist us in promoting diversity within
+				OSGeo:UK.
+			</p>
+			<p>
+				It’s our intention to work from our new membership list from the beginning of February 2027,
+				so please complete the form as soon as possible, to ensure that you are able to continue to be
+				involved, including voting rights at the AGM.
+			</p>
+			<p class="membership-cta">
+				<a
+					href={MEMBERSHIP_FORM_URL}
+					class="osgeo-btn osgeo-btn-primary"
+					target="_blank"
+					rel="noopener"
+				>
+					Become a member
+				</a>
+			</p>
+			<p>
+				We are also keen to get feedback so if you have any comments or thoughts, please do share
+				them, via the <a href={MAILING_LIST_URL}>mailing list</a>, at our next committee meeting, or
+				email to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+			</p>
+			<p class="membership-signoff">
+				Many thanks<br />
+				Ant Scott<br />
+				Secretary, OSGeo:UK
+			</p>
+		</div>
+		<div>
+			<h2>Stay in Touch</h2>
+			<ul class="membership-list">
+				<li>
+					Join the <a href={MAILING_LIST_URL}>UK mailing list</a> for ongoing discussions.
+				</li>
+				<li>
+					Subscribe to our <a href={withBase('/newsletter')}>newsletter</a> for news and upcoming
+					events.
+				</li>
+				<li>
+					Come along to one of our <a href={withBase('/events')}>events</a>.
+				</li>
+				<li>
+					Read our <a href={withBase('/files/OSGeoUKConstitution-2026.pdf')}>constitution</a>.
+				</li>
+			</ul>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.lead {
+		font-size: var(--osgeo-text-body-lg);
+		margin-bottom: var(--osgeo-space-4);
+	}
+
+	.membership-cta {
+		margin-top: var(--osgeo-space-5);
+	}
+
+	.membership-signoff {
+		margin-top: var(--osgeo-space-4);
+	}
+
+	.membership-list {
+		margin: var(--osgeo-space-3) 0;
+		padding-left: var(--osgeo-space-4);
+	}
+
+	.membership-list li {
+		margin-bottom: var(--osgeo-space-2);
+	}
+</style>

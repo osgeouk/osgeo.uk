@@ -10,6 +10,8 @@ export const CONTACT_EMAIL = 'osgeouk@gmail.com';
 
 export const NEWSLETTER_SIGNUP_URL = 'https://stats.sender.net/forms/b4160d/view';
 
+export const MEMBERSHIP_FORM_URL = 'https://forms.gle/sKVxkHEftATmWi7u6';
+
 export const MAILING_LIST_URL = 'https://lists.osgeo.org/mailman/listinfo/uk';
 
 // Shown on both /newsletter and the newsletter section of the landing page.
@@ -18,6 +20,7 @@ export const NEWSLETTER_INTRO =
 
 export const NAV_LINKS = [
 	{ href: '/about', label: 'About' },
+	{ href: '/membership', label: 'Membership' },
 	{ href: '/newsletter', label: 'Newsletter' },
 	{ href: '/events', label: 'Events' },
 	{ href: '/training', label: 'Training' },

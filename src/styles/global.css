@@ -97,6 +97,28 @@ a:hover {
 	text-decoration: underline;
 }
 
+/* Links inside running text are underlined at all times, so they are not
+   told apart from the surrounding text by colour alone (WCAG 1.4.1).
+   Classed links (buttons, .link-more, cards, nav) keep their own styling. */
+:is(main, .site-footer) :is(p, li, td, dd, blockquote) a:not([class]) {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+}
+
+:is(main, .site-footer) :is(p, li, td, dd, blockquote) a:not([class]):hover {
+	text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+	outline: 2px solid var(--osgeo-accent-accessible);
+	outline-offset: 2px;
+}
+
+.site-footer a:focus-visible {
+	outline-color: var(--osgeo-fg-inverted);
+}
+
 strong,
 b {
 	font-weight: var(--osgeo-weight-bold);

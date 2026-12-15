@@ -22,7 +22,7 @@ import { withBase } from '../url';
 		<nav class="site-nav" id="site-nav">
 			{
 				NAV_LINKS.map((link) =>
-					link.children ? (
+					'children' in link ? (
 						<details class="nav-dropdown">
 							<summary>{link.label}</summary>
 							<div class="nav-dropdown-menu">
@@ -55,6 +55,24 @@ import { withBase } from '../url';
 		link.addEventListener('click', () => {
 			nav.classList.remove('is-open');
 			toggle?.setAttribute('aria-expanded', 'false');
+		});
+	});
+
+	// Close open dropdowns on a click outside them, or on Escape
+	const dropdowns = document.querySelectorAll<HTMLDetailsElement>('.nav-dropdown');
+
+	document.addEventListener('click', (event) => {
+		dropdowns.forEach((dropdown) => {
+			if (dropdown.open && !dropdown.contains(event.target as Node)) dropdown.open = false;
+		});
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape') return;
+		dropdowns.forEach((dropdown) => {
+			if (!dropdown.open) return;
+			dropdown.open = false;
+			dropdown.querySelector('summary')?.focus();
 		});
 	});
 </script>

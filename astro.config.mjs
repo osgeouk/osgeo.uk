@@ -78,6 +78,34 @@ function newsletterArchive() {
 	};
 }
 
+/**
+ * Content is written with root-relative links (`/gofundgeo/`) because Markdown
+ * cannot call `withBase`. This rehype plugin does the same job at build time:
+ * it prefixes `base` to every `href`/`src` that starts with a single `/`.
+ * @param {{ base: string }} options
+ */
+function rehypeBaseLinks({ base }) {
+	const prefix = base.replace(/\/$/, '');
+	/** @param {any} node */
+	const visit = (node) => {
+		if (node.type === 'element') {
+			for (const attr of ['href', 'src']) {
+				const value = node.properties?.[attr];
+				if (
+					typeof value === 'string' &&
+					value.startsWith('/') &&
+					!value.startsWith('//') &&
+					!(prefix && (value === prefix || value.startsWith(`${prefix}/`)))
+				) {
+					node.properties[attr] = `${prefix}${value}`;
+				}
+			}
+		}
+		node.children?.forEach(visit);
+	};
+	return visit;
+}
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://dbauszus-glx.github.io',
@@ -87,5 +115,8 @@ export default defineConfig({
 	// Static builds emit a meta-refresh page per entry, so only the exact
 	// paths redirect; sub-paths under them are not covered.
 	redirects: Object.fromEntries(ARCHIVED_EVENTS.map((path) => [path, `${ARCHIVE_SITE}${path}`])),
+	markdown: {
+		rehypePlugins: [[rehypeBaseLinks, { base: BASE }]],
+	},
 	integrations: [mdx(), sitemap(), newsletterArchive()],
 });

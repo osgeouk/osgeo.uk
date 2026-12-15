@@ -16,14 +16,24 @@ export const MAILING_LIST_URL = 'https://lists.osgeo.org/mailman/listinfo/uk';
 export const NEWSLETTER_INTRO =
 	'We now send a newsletter to the open source geo community in the UK and Ireland on a 2-3 monthly cycle. This includes general news from OSGeo and information about events including upcoming FOSS4G meetups. The newsletter will not replace the UK mailing list which will continue to be the place for ongoing discussions.';
 
-export const NAV_LINKS = [
+type NavLink =
+	| { href: string; label: string }
+	| { label: string; children: { href: string; label: string }[] };
+
+export const NAV_LINKS: NavLink[] = [
 	{ href: '/about', label: 'About' },
 	{ href: '/newsletter', label: 'Newsletter' },
 	{ href: '/events', label: 'Events' },
 	{ href: '/training', label: 'Training' },
 	{ href: '/jobs', label: 'Jobs' },
-	{ href: '/donations', label: 'Donations' },
-	{ href: '/gofundgeo', label: 'GoFundGeo' },
+	{
+		label: 'Funding',
+		children: [
+			{ href: '/donations', label: 'Donations' },
+			{ href: '/gofundgeo', label: 'GoFundGeo' },
+			{ href: '/funding-guidelines', label: 'Funding Guidelines' },
+		],
+	},
 ];
 
 export const SOCIAL_LINKS = {

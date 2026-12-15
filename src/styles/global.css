@@ -211,8 +211,61 @@ input {
 	font-size: var(--osgeo-text-body);
 }
 
+.nav-dropdown {
+	position: relative;
+}
+
+.nav-dropdown summary {
+	display: flex;
+	align-items: center;
+	gap: var(--osgeo-space-2);
+	color: var(--osgeo-primary);
+	font-weight: var(--osgeo-weight-bold);
+	font-size: var(--osgeo-text-body);
+	cursor: pointer;
+	list-style: none;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+	display: none;
+}
+
+.nav-dropdown summary::after {
+	content: '';
+	width: 6px;
+	height: 6px;
+	border-right: 1.5px solid currentColor;
+	border-bottom: 1.5px solid currentColor;
+	transform: translateY(-2px) rotate(45deg);
+	transition: transform var(--osgeo-duration-fast) var(--osgeo-ease);
+}
+
+.nav-dropdown[open] summary::after {
+	transform: translateY(1px) rotate(225deg);
+}
+
+.nav-dropdown-menu {
+	position: absolute;
+	top: calc(100% + var(--osgeo-space-3));
+	right: 0;
+	display: flex;
+	flex-direction: column;
+	min-width: 190px;
+	padding: var(--osgeo-space-2) 0;
+	background: var(--osgeo-bg);
+	border: 1px solid var(--osgeo-border);
+	border-radius: var(--osgeo-radius-sm);
+	box-shadow: var(--osgeo-shadow-md);
+}
+
+.nav-dropdown-menu a {
+	padding: var(--osgeo-space-2) var(--osgeo-space-3);
+	white-space: nowrap;
+}
+
 .site-nav a:hover,
-.site-nav a.active {
+.site-nav a.active,
+.nav-dropdown summary:hover {
 	color: var(--osgeo-accent);
 	text-decoration: none;
 }
@@ -554,6 +607,18 @@ main.landing {
 
 	.site-nav.is-open {
 		display: flex;
+	}
+
+	.nav-dropdown-menu {
+		position: static;
+		min-width: 0;
+		padding: 0 0 0 var(--osgeo-space-3);
+		border: 0;
+		box-shadow: none;
+	}
+
+	.nav-dropdown-menu a {
+		padding: var(--osgeo-space-2) 0;
 	}
 
 	.hero h1 {

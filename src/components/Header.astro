@@ -20,7 +20,22 @@ import { withBase } from '../url';
 		</button>
 
 		<nav class="site-nav" id="site-nav">
-			{NAV_LINKS.map((link) => <a href={withBase(link.href)}>{link.label}</a>)}
+			{
+				NAV_LINKS.map((link) =>
+					link.children ? (
+						<details class="nav-dropdown">
+							<summary>{link.label}</summary>
+							<div class="nav-dropdown-menu">
+								{link.children.map((child) => (
+									<a href={withBase(child.href)}>{child.label}</a>
+								))}
+							</div>
+						</details>
+					) : (
+						<a href={withBase(link.href)}>{link.label}</a>
+					),
+				)
+			}
 		</nav>
 	</div>
 </header>

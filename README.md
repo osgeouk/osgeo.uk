@@ -3,6 +3,8 @@
 The website of [OSGeo:UK](https://uk.osgeo.org), the UK chapter of the Open Source Geospatial
 Foundation. Built with [Astro](https://astro.build) and deployed to GitHub Pages.
 
+If you are new to this, and on Windows, I would suggest installing Visual Studio Code and doing this through there. You can use the GitHub Co-Pilot integration if you want, or not if you don't.
+
 ## Requirements
 
 - [Node.js](https://nodejs.org) 24 or newer
@@ -12,8 +14,8 @@ Foundation. Built with [Astro](https://astro.build) and deployed to GitHub Pages
 ## Clone
 
 ```sh
-git clone https://github.com/dbauszus-glx/osgeo-astro.git
-cd osgeo-astro
+git clone https://github.com/osgeouk/osgeo.uk.git
+cd osgeo.uk
 ```
 
 ## Install
@@ -32,7 +34,7 @@ pnpm dev
 ```
 
 The dev server prints its address on start. Note that the site is configured with a `base` of
-`/osgeo-astro`, so the local URL is **http://localhost:4321/osgeo-astro** — the bare
+`/osgeo.uk`, so the local URL is **http://localhost:4321/osgeo.uk** — the bare
 `localhost:4321` returns a 404.
 
 ## Commands

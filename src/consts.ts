@@ -22,6 +22,7 @@ export const NAV_LINKS = [
 	{ href: '/events', label: 'Events' },
 	{ href: '/training', label: 'Training' },
 	{ href: '/jobs', label: 'Jobs' },
+	{ href: '/donations', label: 'Donations' },
 	{ href: '/gofundgeo', label: 'GoFundGeo' },
 ];
 

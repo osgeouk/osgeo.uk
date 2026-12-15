@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT_EMAIL, SITE_TITLE } from '../consts';
+import { withBase } from '../url';
+---
+
+<BaseLayout
+	title={`Donations — ${SITE_TITLE}`}
+	description="Support OSGeo:UK and help fund open source geospatial projects and community activity in the UK."
+>
+	<h1 class="section-title">Donating to OSGeo:UK</h1>
+	<p class="lead">
+		OSGeo:UK is supported by donations from people and organisations who value open source
+		geospatial software. Any surpluses are used to fund projects and initiatives through
+		 <a href={withBase('/gofundgeo')}> GoFundGeo</a> and other OSGeo:UK activities.
+	</p>
+
+	<div class="card-grid">
+		<article class="osgeo-card donation-option">
+			<h2>GitHub Sponsors</h2>
+			<p>
+				Set up a recurring or one-off contribution through OSGeo:UK's GitHub Sponsors page.
+			</p>
+			<a
+				href="https://github.com/sponsors/osgeouk"
+				class="osgeo-btn osgeo-btn-primary"
+				target="_blank"
+				rel="noopener"
+			>
+				Donate with GitHub
+			</a>
+		</article>
+
+		<article class="osgeo-card donation-option">
+			<h2>PayPal</h2>
+			<p>Make a contribution using PayPal or a supported debit or credit card.</p>
+			<form
+				action="https://www.paypal.com/cgi-bin/webscr"
+				method="post"
+				target="_top"
+			>
+				<input type="hidden" name="cmd" value="_s-xclick" />
+				<input type="hidden" name="hosted_button_id" value="42G7PKK5YV6NU" />
+				<input type="hidden" name="item_name" value="Donation to OSGeo:UK" />
+				<input type="hidden" name="return" value="https://uk.osgeo.org/donations/thank-you/" />
+				<input type="hidden" name="cancel_return" value="https://uk.osgeo.org/donations/cancelled/" />
+				<button type="submit" class="osgeo-btn osgeo-btn-primary">
+					Donate with PayPal
+				</button>
+			</form>
+		</article>
+	</div>
+
+	<section class="donation-impact">
+		<h2>Where donations go</h2>
+		<p>
+			Funding decisions are made by the OSGeo:UK committee. We support open source projects,
+			development work, conferences and community initiatives that will benefit users in the UK.
+		</p>
+		<p>
+			See <a href={withBase('/gofundgeo')}>GoFundGeo</a> for current and historical funding
+			announcements and the projects OSGeo:UK has supported.
+		</p>
+	</section>
+
+	<p class="donations-cta">
+		For more information about donating or supporting OSGeo:UK,
+		<a href={`mailto:${CONTACT_EMAIL}`} class="link-more"> get in touch &rarr;</a>
+	</p>
+</BaseLayout>
+
+<style>
+	.lead {
+		font-size: var(--osgeo-text-body-lg);
+		margin-bottom: var(--osgeo-space-6);
+	}
+
+	.donation-option {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.donation-option h2 {
+		font-size: var(--osgeo-text-h3);
+	}
+
+	.donation-option p {
+		flex: 1;
+	}
+
+	.donation-impact {
+		margin-top: var(--osgeo-space-7);
+		padding-top: var(--osgeo-space-5);
+		border-top: 1px solid var(--osgeo-border);
+	}
+
+	.donations-cta {
+		margin-top: var(--osgeo-space-6);
+	}
+</style>

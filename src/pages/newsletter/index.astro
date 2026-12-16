@@ -81,6 +81,14 @@ import { newsletterIssues as issues } from '../../newsletter';
 	.issue-title {
 		font-size: var(--osgeo-text-h3);
 		margin: 0;
+		/* The link wraps the whole card, so only its title is underlined. */
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.15em;
+	}
+
+	.issue-link:hover .issue-title {
+		text-decoration-thickness: 2px;
 	}
 
 	.issue-thumb-pdf {

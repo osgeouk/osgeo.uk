@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_TITLE } from '../../consts';
+import { withBase } from '../../url';
+---
+
+<BaseLayout
+	title={`Thank you — ${SITE_TITLE}`}
+	description="Thank you for supporting OSGeo:UK."
+>
+	<section class="donation-result">
+		<h1 class="section-title">Thank you for your donation</h1>
+		<p class="lead">
+			OSGeo:UK appreciates your support. Your donation helps fund open source geospatial
+			projects and community activity in the UK.
+		</p>
+		<a href={withBase('/gofundgeo')} class="osgeo-btn osgeo-btn-primary">
+			See what OSGeo:UK funds
+		</a>
+	</section>
+</BaseLayout>
+
+<style>
+	.donation-result {
+		max-width: 720px;
+	}
+
+	.lead {
+		font-size: var(--osgeo-text-body-lg);
+		margin-bottom: var(--osgeo-space-5);
+	}
+</style>

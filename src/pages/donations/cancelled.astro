@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_TITLE } from '../../consts';
+import { withBase } from '../../url';
+---
+
+<BaseLayout
+	title={`Donation cancelled — ${SITE_TITLE}`}
+	description="Your OSGeo:UK PayPal donation was cancelled."
+>
+	<section class="donation-result">
+		<h1 class="section-title">Your donation was cancelled</h1>
+		<p class="lead">
+			You will not be charged. If this was a mistake, you can return to the donations page
+			and try again.
+		</p>
+		<a href={withBase('/donations')} class="osgeo-btn osgeo-btn-primary">
+			Back to donations
+		</a>
+	</section>
+</BaseLayout>
+
+<style>
+	.donation-result {
+		max-width: 720px;
+	}
+
+	.lead {
+		font-size: var(--osgeo-text-body-lg);
+		margin-bottom: var(--osgeo-space-5);
+	}
+</style>

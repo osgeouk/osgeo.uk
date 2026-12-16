@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONTACT_EMAIL, MAILING_LIST_URL, SITE_TITLE } from '../consts';
+import { withBase } from '../url';
+---
+
+<BaseLayout
+	title={`Funding guidelines — ${SITE_TITLE}`}
+	description="Guidelines for applying to OSGeo:UK for funding for open source geospatial projects and contributors."
+>
+	<h1 class="section-title">Guidelines for OSGeo:UK funding</h1>
+	<p class="lead">
+		OSGeo:UK has limited funds available to support open source geospatial projects and people
+		contributing to the community. These guidelines explain the kinds of work we may support and
+		how to get in touch. They may change over time, and the OSGeo:UK committee makes the final
+		funding decisions.
+	</p>
+
+	<section>
+		<h2>Projects</h2>
+		<p>
+			Projects must be available under an <a href="https://opensource.org/licenses">open source license</a>. We strongly encourage
+			applicants to join OSGeo and work towards recognition as an OSGeo Community Project or
+			full OSGeo project. See the <a href="https://wiki.osgeo.org/wiki/OSGeo_Community_Projects">OSGeo Community Projects</a> page for details.
+		</p>
+		<p>
+			We prefer to support specific pieces of work or established sponsorship levels. Examples
+			include code sprints, feature development and bug fixes. Projects that do not meet the
+			open-source and specific-work criteria are less likely to receive funding.
+		</p>
+
+		<h3>How to apply</h3>
+		<p>
+			Contact us via the <a href={MAILING_LIST_URL}>OSGeo:UK mailing list</a> or
+			<a href={`mailto:${CONTACT_EMAIL}`}> {CONTACT_EMAIL}</a>. Briefly explain why your project
+			qualifies, what you plan to do, and how much funding you are seeking. If funds are
+			available, the proposal will be discussed by the community and considered by the committee.
+		</p>
+		<p>
+			OSGeo:UK also runs <a href={withBase('/gofundgeo')}>GoFundGeo</a>, an annual funding round
+			for open source geospatial projects with an impact in the UK. Project proposals are welcome.
+		</p>
+	</section>
+
+	<section>
+		<h2>Individuals</h2>
+		<p>
+			When funds allow, OSGeo:UK may offer travel bursaries to international events such as
+			FOSS4G. Eligibility and application requirements are set for each opportunity.
+		</p>
+		<p>
+			Generally, applicants should be self-employed and actively contribute to the open source
+			geospatial community. Contributions can include code, bug fixes, documentation or other
+			verifiable work. We are less likely to fund students or people employed by companies where
+			other funding options may be available.
+		</p>
+
+		<h3>How to apply</h3>
+		<p>
+			Available bursaries and their application procedures will be announced on the
+			<a href={MAILING_LIST_URL}> OSGeo:UK mailing list</a>. If you have a specific conference
+			in mind, contact us via the list or by <a href={`mailto:${CONTACT_EMAIL}`}>email</a>. Priority is generally given to people who
+			could not otherwise attend FOSS4G; funds for other events may be limited.
+		</p>
+	</section>
+
+	<p class="funding-decision">
+		The OSGeo:UK committee makes the final decision on all funding applications.
+	</p>
+</BaseLayout>
+
+<style>
+	.lead {
+		font-size: var(--osgeo-text-body-lg);
+		margin-bottom: var(--osgeo-space-6);
+	}
+
+	section {
+		margin-bottom: var(--osgeo-space-6);
+	}
+
+	h3 {
+		margin-top: var(--osgeo-space-4);
+	}
+
+	.funding-decision {
+		padding-top: var(--osgeo-space-4);
+		border-top: 1px solid var(--osgeo-border);
+		font-weight: var(--osgeo-weight-bold);
+	}
+</style>

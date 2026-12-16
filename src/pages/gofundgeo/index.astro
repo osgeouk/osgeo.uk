@@ -5,6 +5,7 @@ import DateBadge from '../../components/DateBadge.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { CONTACT_EMAIL, SITE_TITLE } from '../../consts';
+import { withBase } from '../../url';
 
 // Newest round first. `render` has to happen here so each entry's body is
 // available as a component below.
@@ -25,6 +26,11 @@ const entries = await Promise.all(
 		projects, tools and community work across the UK, and co-fund the GISRUK &amp; OSGeo:UK
 		GoFundGeo Award with GISRUK. Announcements from each round are below, most recent first,
 		followed by the donations we made before GoFundGeo started in 2022.
+	</p>
+	<p class="funding-guidelines-link">
+		Thinking of applying? Read our <a href={withBase('/funding-guidelines')}>
+			funding guidelines
+		</a>.
 	</p>
 
 	{
@@ -67,6 +73,11 @@ const entries = await Promise.all(
 <style>
 	.lead {
 		font-size: var(--osgeo-text-body-lg);
+		margin-bottom: var(--osgeo-space-6);
+	}
+
+	.funding-guidelines-link {
+		margin-top: calc(-1 * var(--osgeo-space-4));
 		margin-bottom: var(--osgeo-space-6);
 	}
 

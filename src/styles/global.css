@@ -220,12 +220,13 @@ input {
 	color: var(--osgeo-primary);
 	font-weight: var(--osgeo-weight-bold);
 	font-size: var(--osgeo-text-body);
+	text-decoration: none;
 }
 
 .site-nav a:hover,
 .site-nav a.active {
 	color: var(--osgeo-accent);
-	text-decoration-thickness: 2px;
+	text-decoration: none;
 }
 
 .nav-toggle {

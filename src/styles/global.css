@@ -108,7 +108,10 @@ a:focus-visible {
 	outline-offset: 2px;
 }
 
-.site-footer a:focus-visible {
+/* Dark panels need the light outline to reach 3:1 contrast (WCAG 1.4.11). */
+.site-footer a:focus-visible,
+.hero-content a:focus-visible,
+.event-highlight-content a:focus-visible {
 	outline-color: var(--osgeo-fg-inverted);
 }
 
